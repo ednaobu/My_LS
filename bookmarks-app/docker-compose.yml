@@ -1,0 +1,27 @@
+services:
+  db:
+    image: postgres:17
+    environment:
+      POSTGRES_USER: bookmarks
+      POSTGRES_PASSWORD: devpassword
+      POSTGRES_DB: bookmarks
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U bookmarks -d bookmarks"]
+      interval: 2s
+      timeout: 3s
+      retries: 15
+
+  api:
+    build: .
+    ports:
+      - "8080:8000"
+    environment:
+      DATABASE_URL: postgresql+psycopg://bookmarks:devpassword@db:5432/bookmarks
+    depends_on:
+      db:
+        condition: service_healthy
+
+volumes:
+  pgdata:

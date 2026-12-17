@@ -87,3 +87,4 @@ Set a **billing alert before anything else**, and tear resources down after each
 - [ ] For each service above, write one sentence: when would I choose it, and why not an alternative?
 - [ ] Do practice exams; review every wrong answer
 - [ ] Book the exam
+- [ ] Life
