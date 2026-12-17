@@ -1,0 +1,13 @@
+# Local database: data belongs in volumes, never in the image
+*.db
+
+# Python cache files
+__pycache__/
+
+# Local environments and tools
+.venv/
+.pytest_cache/
+
+# Not needed to run the app
+tests/
+.git/
