@@ -87,6 +87,25 @@ def test_delete_missing_bookmark_returns_404(client):
     assert client.delete("/bookmarks/999").status_code == 404
 
 
+def test_update_bookmark(client):
+    created = make_bookmark(client, title="Old title")
+
+    response = client.put(
+        f"/bookmarks/{created['id']}", json={"title": "New title"}
+    )
+
+    assert response.status_code == 200
+    assert response.json()["title"] == "New title"
+    assert client.get(f"/bookmarks/{created['id']}").json()["title"] == "New title"
+
+
+def test_update_missing_bookmark_returns_404(client):
+    response = client.put("/bookmarks/999", json={"title": "Missing"})
+
+    assert response.status_code == 404
+    assert response.json() == {"detail": "Bookmark not found"}
+
+
 def test_each_test_gets_a_fresh_database(client):
     # If databases leaked between tests, earlier tests' bookmarks would show up here.
     assert client.get("/bookmarks").json() == []

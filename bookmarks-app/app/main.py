@@ -30,6 +30,8 @@ class BookmarkOut(BaseModel):
     url: str
     title: str
 
+class BookmarkUpdate(BaseModel):
+    title: str
 
 # --- Routes ---
 
@@ -68,3 +70,14 @@ def delete_bookmark(bookmark_id: int, db: Session = Depends(get_session)):
         raise HTTPException(status_code=404, detail="Bookmark not found")
     db.delete(bookmark)
     db.commit()
+
+@app.put("/bookmarks/{bookmark_id}", response_model=BookmarkOut)
+def update_bookmark(bookmark_id: int, data: BookmarkUpdate, db: Session = Depends(get_session)):
+    bookmark = db.get(Bookmark, bookmark_id)
+    if bookmark is None:
+        raise HTTPException(status_code=404, detail="Bookmark not found")
+
+    bookmark.title = data.title
+    db.commit()
+    db.refresh(bookmark)
+    return bookmark
