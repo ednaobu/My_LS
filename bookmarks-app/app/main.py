@@ -1,7 +1,11 @@
 """Bookmarks API: save links and list them."""
 from contextlib import asynccontextmanager
 
+from pathlib import Path
+
 from fastapi import Depends, FastAPI, HTTPException
+
+from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, HttpUrl
 from sqlalchemy import select
 from sqlalchemy.orm import Session
@@ -81,3 +85,9 @@ def update_bookmark(bookmark_id: int, data: BookmarkUpdate, db: Session = Depend
     db.commit()
     db.refresh(bookmark)
     return bookmark
+
+ # --- Website ---
+# Serve the files in app/static (index.html, style.css, app.js) at "/".
+# This comes last so the API routes above are matched first.
+STATIC_DIR = Path(__file__).parent / "static"
+app.mount("/", StaticFiles(directory=STATIC_DIR, html=True), name="website")   

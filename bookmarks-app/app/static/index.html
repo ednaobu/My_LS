@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Bookmarks</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <h1>My Bookmarks</h1>
+
+    <form id="add-form">
+      <input id="title" type="text" placeholder="Title, e.g. GitHub" required>
+      <input id="url" type="url" placeholder="https://github.com" required>
+      <button type="submit">Add</button>
+    </form>
+
+    <p id="message"></p>
+
+    <ul id="bookmark-list"></ul>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

@@ -47,7 +47,7 @@ Tick a box by changing `[ ]` to `[x]`.
 - [ ] JavaScript: call the API with `fetch()` to list, add and delete bookmarks
 - [ ] Handle errors on the page (a bad URL, the API being down)
 - [ ] Later: rebuild it with React
-- [ ] Later: a bigger site for the My_LS contract app (`analyze/`, `finalize/`)
+- [ ] Later: a bigger site for the My_LS contract app (`analyze/`, `finalize/`) Done----
 
 ## Part 4: Automate
 
