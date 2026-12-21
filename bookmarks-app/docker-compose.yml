@@ -23,5 +23,13 @@ services:
       db:
         condition: service_healthy
 
+  mcp:
+    build: ./mcp_server
+    ports:
+      - "9000:9000"
+    environment:
+      BOOKMARKS_API_URL: http://api:8000
+    depends_on:
+      - api
 volumes:
   pgdata:

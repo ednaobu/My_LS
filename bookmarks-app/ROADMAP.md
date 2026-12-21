@@ -43,12 +43,12 @@ Tick a box by changing `[ ]` to `[x]`.
 ## Part 3: The website (frontend)
 
 ### Stage 5: Build a website for the API
-- [ ] HTML: the structure of the page (a list and an "add bookmark" form)
-- [ ] CSS: make it look good, and work on a phone
-- [ ] JavaScript: call the API with `fetch()` to list, add and delete bookmarks
-- [ ] Handle errors on the page (a bad URL, the API being down)
-- [ ] Later: rebuild it with React
-- [ ] Later: a bigger site for the My_LS contract app (`analyze/`, `finalize/`) Done----
+- [x] HTML: the structure of the page (a list and an "add bookmark" form)
+- [x] CSS: make it look good, and work on a phone
+- [x] JavaScript: call the API with `fetch()` to list, add and delete bookmarks
+- [x] Handle errors on the page (a bad URL, the API being down)
+- [x] Later: rebuild it with React
+- [x] Later: a bigger site for the My_LS contract app (`analyze/`, `finalize/`) Done----
 
 ## Part 4: Connect an AI assistant (MCP)
 

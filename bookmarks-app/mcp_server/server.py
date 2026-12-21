@@ -6,6 +6,7 @@ Each tool simply calls the Bookmarks API over HTTP, the same way the website doe
 import os
 
 import httpx2
+import uvicorn
 from mcp.server.mcpserver import MCPServer
 from mcp.server.mcpserver.exceptions import ToolError
 from mcp.types import ToolAnnotations
@@ -76,5 +77,13 @@ def delete_bookmark(bookmark_id: int) -> str:
         return f"Deleted bookmark {bookmark_id}"
 
 
+def http_app():
+    """The MCP server as a web app, for running over HTTP."""
+    return server.streamable_http_app(host="0.0.0.0")
+
+
 if __name__ == "__main__":
-    server.run()  # talks to the AI assistant over stdin/stdout
+    if os.environ.get("MCP_TRANSPORT") == "http":
+        uvicorn.run(http_app(), host="0.0.0.0", port=9000)  # for containers and the cloud
+    else:
+        server.run()  # talks to the AI assistant over stdin/stdout
