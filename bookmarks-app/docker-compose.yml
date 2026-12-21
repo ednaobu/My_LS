@@ -23,7 +23,7 @@ services:
       db:
         condition: service_healthy
 
-  mcp:
+mcp:
     build: ./mcp_server
     ports:
       - "9000:9000"
