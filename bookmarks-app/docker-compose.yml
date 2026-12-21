@@ -29,7 +29,9 @@ services:
       - "9000:9000"
     environment:
       BOOKMARKS_API_URL: http://api:8000
+      MCP_AUTH_TOKEN: "${MCP_AUTH_TOKEN:?Set MCP_AUTH_TOKEN in the .env file}"
     depends_on:
       - api
+
 volumes:
   pgdata:

@@ -11,3 +11,4 @@ __pycache__/
 # Not needed to run the app
 tests/
 .git/
+.env
