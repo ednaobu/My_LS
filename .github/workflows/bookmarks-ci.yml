@@ -1,0 +1,46 @@
+# Runs on GitHub's computers every time code is pushed or a pull request is opened.
+name: Bookmarks CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    name: Run the tests
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: bookmarks-app
+    steps:
+      - name: Get the code
+        uses: actions/checkout@v7
+
+      - name: Install Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+          cache: pip
+          cache-dependency-path: |
+            bookmarks-app/requirements*.txt
+            bookmarks-app/mcp_server/requirements.txt
+
+      - name: Install the requirements
+        run: pip install -r requirements-dev.txt
+
+      - name: Run the tests
+        run: python -m pytest -v
+
+  build:
+    name: Build the Docker images
+    needs: test
+    runs-on: ubuntu-latest
+    steps:
+      - name: Get the code
+        uses: actions/checkout@v7
+
+      - name: Build the API image
+        run: docker build -t bookmarks-api:${{ github.sha }} bookmarks-app
+
+      - name: Build the MCP server image
+        run: docker build -t bookmarks-mcp:${{ github.sha }} bookmarks-app/mcp_server
