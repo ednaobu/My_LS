@@ -45,7 +45,7 @@ def health():
     return {"status": "ok"}
 
 
-@app.post("/bookmarks", status_code=201, response_model=BookmarkOut)
+@app.post("/bookmarks", status_code=200, response_model=BookmarkOut)
 def create_bookmark(data: BookmarkIn, db: Session = Depends(get_session)):
     bookmark = Bookmark(url=str(data.url), title=data.title)
     db.add(bookmark)
